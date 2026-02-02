@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>For Mya 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #0a1a33, #050b18);
+}
+
+/* ===== BACKGROUND SONG WORDS ===== */
+.bg-words span {
+  position: absolute;
+  color: rgba(180, 210, 255, 0.07);
+  font-style: italic;
+  white-space: nowrap;
+  transform: rotate(var(--r));
+  font-size: var(--size, 14px);
+}
+
+.bg-words span:nth-child(n) {
+  top: calc(100% * var(--t));
+  left: calc(100% * var(--l));
+}
+
+/* LOGIN */
+#login {
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.login-box {
+  width:320px;
+  background:rgba(15,30,70,0.55);
+  backdrop-filter:blur(14px);
+  padding:28px 32px;
+  border-radius:18px;
+  text-align:center;
+  box-shadow:0 0 40px rgba(120,160,255,0.3);
+}
+
+.login-box h1 {
+  font-family:'Playfair Display', serif;
+  font-style:italic;
+  font-size:22px;
+  margin-bottom:16px;
+  color: white; /* heading in white */
+}
+
+.login-box input {
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:10px;
+  border:none;
+  outline:none;
+}
+
+.login-box small {
+  font-size:11px;
+  opacity:0.6;
+  color: white; /* hint text in white */
+}
+
+.login-box button {
+  margin-top:14px;
+  padding:10px 26px;
+  border-radius:22px;
+  border:none;
+  background:#5f82ff;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== CARD ===== */
+#main {
+  display:none;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  padding: 40px;
+  text-align: center;
+  background: rgba(15, 35, 70, 0.65);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 0 0 80px rgba(80,140,255,0.35);
+  z-index: 10;
+}
+
+.card h1 {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #eaf2ff;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: #cddcff;
+}
+
+/* ===== BUTTONS ===== */
+.buttons {
+  margin-top: 28px;
+}
+
+button {
+  padding: 10px 26px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+#yes {
+  background: #5c8dff;
+  color: white;
+}
+
+#no {
+  background: transparent;
+  color: #9bb4ff;
+  border: 1px solid #9bb4ff;
+  position: relative;
+}
+
+/* ===== VINYL ===== */
+.vinyl {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #111 40%, #000 70%);
+  display: none;
+  animation: spin 6s linear infinite;
+  box-shadow: 0 0 25px rgba(120,170,255,0.4);
+}
+
+.vinyl::after {
+  content: "💙";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+@keyframes spin {
+  from { transform: translateX(-50%) rotate(0deg); }
+  to { transform: translateX(-50%) rotate(360deg); }
+}
+
+.now-playing {
+  position: absolute;
+  bottom: 165px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #cfe0ff;
+  font-size: 13px;
+  display: none;
+  text-align: center;
+}
+
+/* ===== IMAGES ===== */
+.photo {
+  position: absolute;
+  width: 150px;
+  border-radius: 16px;
+  box-shadow: 0 0 35px rgba(120,170,255,0.35);
+}
+
+#img1 { left: 8%; top: 20%; transform: rotate(-6deg); }
+#img2 { left: 10%; top: 45%; transform: rotate(4deg); }
+#img3 { right: 10%; top: 30%; transform: rotate(-3deg); }
+
+/* ===== STICKERS ===== */
+.sticker {
+  position: absolute;
+  font-size: 26px;
+  opacity: 0.9;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(var(--r)); }
+  50% { transform: translateY(-12px) rotate(var(--r)); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND WORDS -->
+<div class="bg-words">
+  <span style="--t:0.1;--l:0.2;--r:-8deg;--size:14px">First World Problems</span>
+  <span style="--t:0.3;--l:0.6;--r:6deg;--size:16px">Dead Man Walking</span>
+  <span style="--t:0.7;--l:0.15;--r:-4deg;--size:18px">Please</span>
+  <span style="--t:0.5;--l:0.8;--r:10deg;--size:20px">Sonder Son</span>
+  <span style="--t:0.2;--l:0.45;--r:-12deg;--size:12px">L.A.</span>
+  <span style="--t:0.8;--l:0.55;--r:7deg;--size:15px">Rehab</span>
+  <span style="--t:0.6;--l:0.3;--r:-6deg;--size:17px">Gravity</span>
+  <span style="--t:0.4;--l:0.1;--r:4deg;--size:13px">Trust</span>
+  <span style="--t:0.15;--l:0.7;--r:-5deg;--size:22px">Redbone</span>
+  <span style="--t:0.55;--l:0.25;--r:8deg;--size:14px">3005</span>
+  <span style="--t:0.65;--l:0.8;--r:-9deg;--size:16px">Feels Like Summer</span>
+  <span style="--t:0.3;--l:0.3;--r:12deg;--size:19px">Sweatpants</span>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="login-box">
+    <h1>Mya K 💙</h1>
+    <input id="name" placeholder="Name">
+    <input id="pass" placeholder="Password">
+    <small>hint: what does Michael call you the most</small><br>
+    <button onclick="login()">Unlock</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <!-- PHOTOS -->
+  <img src="image1.jpeg" class="photo" id="img1">
+  <img src="image2.jpeg" class="photo" id="img2">
+  <img src="image3.jpeg" class="photo" id="img3">
+
+  <!-- STICKERS -->
+  <div class="sticker" style="top:15%;left:40%;--r:-10deg">🌹</div>
+  <div class="sticker" style="top:60%;left:70%;font-size:34px;--r:6deg">🌸</div>
+  <div class="sticker" style="top:70%;left:25%;font-size:30px;--r:-4deg">💐</div>
+
+  <!-- CARD -->
+  <div class="card" id="card">
+    <h1>Mya 💙</h1>
+    <p>Will you be my Valentine?</p>
+    <div class="buttons">
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="now-playing" id="nowPlaying">
+    Now Playing<br>
+    <strong>Letter Home</strong><br>
+    Childish Gambino · 1:43
+  </div>
+  <div class="vinyl" id="vinyl"></div>
+
+  <audio id="song" src="Childish Gambino - Letter Home.mp3"></audio>
+
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const song = document.getElementById("song");
+
+function login() {
+  var name = document.getElementById("name").value;
+  var pass = document.getElementById("pass").value;
+
+  if (name === "mya" && pass === "my love") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  } else {
+    alert("Wrong 💙 Try again");
+  }
+}
+
+noBtn.addEventListener("mouseenter", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.top = Math.random()*70 + "%";
+  noBtn.style.left = Math.random()*70 + "%";
+});
+
+yesBtn.onclick = () => {
+  document.querySelector(".card h1").innerText = "I Love you Mya💙";
+  document.querySelector(".card p").innerText = "Going to make it the best Valentine’s Day, my love.";
+  document.getElementById("vinyl").style.display = "block";
+  document.getElementById("nowPlaying").style.display = "block";
+  song.play();
+};
+</script>
+
+</body>
+</html>
